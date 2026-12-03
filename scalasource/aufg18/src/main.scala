@@ -1,5 +1,3 @@
-
-
 @main def main(): Unit = 
     import cypher.*
     import mod.Mod26
