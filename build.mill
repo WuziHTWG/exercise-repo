@@ -111,3 +111,28 @@ object aufg15 extends ScalaModule:
     def mvnDeps = Seq(
       mvn"org.scalameta::munit:1.1.1"
     )
+object aufg17 extends ScalaModule:
+  def scalaVersion = "3.9.0"
+
+  def mvnDeps = Seq(
+    mvn"com.lihaoyi::os-lib:0.11.5"
+  )
+
+  object test extends ScalaTests with TestModule.Munit:
+    def mvnDeps = Seq(
+      mvn"org.scalameta::munit:1.1.1"
+    )
+  override def moduleDir = build.moduleDir / "scalasource" / "aufg17"
+object aufg18 extends ScalaModule:
+  def scalaVersion = "3.9.0"
+
+  def mvnDeps = Seq(
+    mvn"com.lihaoyi::os-lib:0.11.5",
+    mvn"org.typelevel::spire:0.18.0"
+  )
+
+  object test extends ScalaTests with TestModule.Munit:
+    def mvnDeps = Seq(
+      mvn"org.scalameta::munit:1.1.1"
+    )
+  override def moduleDir = build.moduleDir / "scalasource" / "aufg18"
