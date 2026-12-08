@@ -30,9 +30,9 @@ class Circulation: // aggregate root
             val member = findMember(m.id).getOrElse(throw new NotLendable(c, "is not lendable to non-Members"))
             if !(c.book.shelving == Shelving.Lending) then throw new NotLendable(c, "is not lendable")
             else if loans.contains(c.barcode) then throw new AlreadyOnLoan(c)
-            heldFor(c) match
-                case Some(member) if member.id != m.id => throw new NotLendable(c, "book is reserved for somebody else")
-                case Some(member) if member.id == m.id => reservations = reservations.filterNot(r => r.isbn == c.book.isbn && r.member.id == m.id)
+            heldFor(c).get.front match
+                case member if member.id != m.id => throw new NotLendable(c, "book is reserved for somebody else")
+                case member if member.id == m.id => reservations = reservations.filterNot(r => r.isbn == c.book.isbn && r.member.id == m.id)
                 case _ => ()
             val dueDate = today.plus(Period.ofDays(m.loanDays))
             val loan = new Loan(c, m, today, dueDate, by)
@@ -58,5 +58,5 @@ class Circulation: // aggregate root
 
         else None
 
-    def heldFor(c: Copy): Option[Member] = 
-        reservations.find(_.isbn == c.book.isbn).map(_.member)
+    def heldFor(c: Copy): Option[Queue[Member]] = 
+        Some(reservations.filter(_.isbn == c.book.isbn).map(_.member))

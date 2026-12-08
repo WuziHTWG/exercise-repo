@@ -1,0 +1,21 @@
+<course><title>Lightsaber 101</title><professor>Yoda</professor><ects>6</ects><students>
+        <student>
+            <studentId>12345</studentId>
+            <name>Luke Skywalker</name>
+            <program>AIN</program>
+        </student>
+        <student>
+            <studentId>23456</studentId>
+            <name>Mace Windu</name>
+            <program>AIN</program>
+        </student>
+        <student>
+            <studentId>34567</studentId>
+            <name>Obi-Wan Kenobi</name>
+            <program>KIB</program>
+        </student>
+        <student>
+            <studentId>45678</studentId>
+            <name>Qui-Gon Jinn</name>
+            <program>KIB</program>
+        </student></students></course>

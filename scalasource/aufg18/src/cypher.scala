@@ -5,7 +5,7 @@ object cypher:
     def encrypt(msg: String, k: Mod26)(using group: AdditiveGroup[Mod26]): String =
         msg.map{
             case c if c.isUpper => 
-                val x = Mod26(c- 'A')
+                val x = Mod26(c - 'A')
                 ('A' + group.plus(x, k).value).toChar
             case c if c.isLower =>
                 val x = Mod26(c- 'a')

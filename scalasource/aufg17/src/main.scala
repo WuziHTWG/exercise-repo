@@ -25,8 +25,10 @@ import scala.util.Success
     circ.lend(copy1, ada, LocalDate.now(),librarian)
     circ.reserve(copy2.book.isbn, ada, LocalDate.now())
     circ.lend(copy2, guenther, LocalDate.now, librarian) match
-        case Failure(exception) => circ.reserve(copy2.book.isbn, guenther, LocalDate.now())
+        case Failure(exception) =>
+            println(exception.getMessage)
+            circ.reserve(copy2.book.isbn, guenther, LocalDate.now())
         case Success(value) => ()
-
+    println((circ.heldFor(copy2)).get.map(_.name))
     
 

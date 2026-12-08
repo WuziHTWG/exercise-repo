@@ -1,0 +1,27 @@
+{
+  "title": "Lightsaber 101",
+  "professor": "Yoda",
+  "ects": 6,
+  "students": [
+    {
+      "studentId": 12345,
+      "name": "Luke Skywalker",
+      "program": "AIN"
+    },
+    {
+      "studentId": 23456,
+      "name": "Mace Windu",
+      "program": "AIN"
+    },
+    {
+      "studentId": 34567,
+      "name": "Obi-Wan Kenobi",
+      "program": "KIB"
+    },
+    {
+      "studentId": 45678,
+      "name": "Qui-Gon Jinn",
+      "program": "KIB"
+    }
+  ]
+}
