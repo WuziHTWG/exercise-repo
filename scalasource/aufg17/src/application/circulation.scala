@@ -17,7 +17,8 @@ class Circulation: // aggregate root
     private var loans: Map[String, Loan] = Map.empty
 
     private var reservations: Queue[Reservation] = Queue.empty
-
+    def loanshow(l: Loan)(using x: Show[Loan]): String = 
+        x.show(l)
 
     def register(m: Member): Unit =
         members += m.id -> m
@@ -30,17 +31,22 @@ class Circulation: // aggregate root
             val member = findMember(m.id).getOrElse(throw new NotLendable(c, "is not lendable to non-Members"))
             if !(c.book.shelving == Shelving.Lending) then throw new NotLendable(c, "is not lendable")
             else if loans.contains(c.barcode) then throw new AlreadyOnLoan(c)
-            heldFor(c).get.front match
-                case member if member.id != m.id => throw new NotLendable(c, "book is reserved for somebody else")
-                case member if member.id == m.id => reservations = reservations.filterNot(r => r.isbn == c.book.isbn && r.member.id == m.id)
+            heldFor(c) match
+                case Some(queue) if queue.nonEmpty =>
+                    queue.front match
+                        case member if member.id != m.id =>
+                            throw new NotLendable(c, "book is reserved for somebody else")
+                        case member =>
+                            reservations = reservations.filterNot(
+                                r => r.isbn == c.book.isbn && r.member.id == m.id
+                            )
                 case _ => ()
             val dueDate = today.plus(Period.ofDays(m.loanDays))
             val loan = new Loan(c, m, today, dueDate, by)
             loans += c.barcode -> loan
-            println(summon[Show[Loan]].show(loan))
+            println(loanshow(loan)) 
             loan
         }
-
     def reserve(isbn: Isbn, m: Member, today: LocalDate): Reservation = 
         val reservation = Reservation(isbn, m, today)
         if members.contains(m.id) && !reservations.contains(reservation) then
